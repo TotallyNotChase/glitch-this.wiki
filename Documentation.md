@@ -11,13 +11,13 @@ The script is designed to be used from the terminal, you can invoke it using `gl
 
 Simply pass in the **image path** and **glitch level**!
 
-![basic](./example/basic_usage.gif)
+![basic](https://github.com/TotallyNotChase/glitch-this/blob/master/example/basic_usage.gif)
 
 ### TL; DR - GIF creation
 
 Same as last time, just include the `-g` option
 
-![gif](./example/gif_usage.gif)
+![gif](https://github.com/TotallyNotChase/glitch-this/blob/master/example/gif_usage.gif)
 
 Here's some points about the parameters - and what they do!
 
@@ -109,24 +109,24 @@ Returns an `Image` object if `gif` is set to `False`
 Returns a **list of `PngImageFile`** objects if `gif` is set to `True`
 
 #### Required Params
-    * `src_img_path`: *Full/Relative path* to the **Image** you'd like to glitch
-    * `glitch_amount`: An integer between 1 to 10 (including both 1 and 10), signifying *how glitched* the output image should be
+* `src_img_path`: *Full/Relative path* to the **Image** you'd like to glitch
+* `glitch_amount`: An integer between 1 to 10 (including both 1 and 10), signifying *how glitched* the output image should be
 #### Optional Params
-    * `color_offset`: Specify whether to use color offset effect (recommended `True`)
+* `color_offset`: Specify whether to use color offset effect (recommended `True`)
  
-     Defaults to `False`
-    * `scan_lines`: Specify whether to use scan lines effect, for an *old school CRT TV* look!
- 
-     Defaults to `False`
-    * `gif`: Specify whether the returned object should be ready to be saved as a GIF
+  Defaults to `False`
+* `scan_lines`: Specify whether to use scan lines effect, for an *old school CRT TV* look!
+
+  Defaults to `False`
+* `gif`: Specify whether the returned object should be ready to be saved as a GIF
     
-     If `True`, the function will return a **list of `PngImageFile`** objects, ready to be made into a GIF!
+  If `True`, the function will return a **list of `PngImageFile`** objects, ready to be made into a GIF!
      
-     Defaults to `False`
+  Defaults to `False`
 
-    * `frames`: Specify how many glitched images to store in the **list of `PngImageFile`**
+* `frames`: Specify how many glitched images to store in the **list of `PngImageFile`**
 
-    Defaults to 23
+  Defaults to 23
 
 For example if I wanted to get a glitched image, of glitch level 2 (with color_offset), for an image file in the same folder named `test.png`, I'd do-
 
