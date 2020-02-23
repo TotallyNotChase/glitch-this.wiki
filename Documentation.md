@@ -11,13 +11,13 @@ The script is designed to be used from the terminal, you can invoke it using `gl
 
 Simply pass in the **image path** and **glitch level**!
 
-![basic](https://github.com/TotallyNotChase/glitch-this/blob/master/example/basic_usage.gif)
+![basic](https://github.com/TotallyNotChase/glitch-this/blob/master/example/basic_command.gif)
 
 ### TL; DR - GIF creation
 
 Same as last time, just include the `-g` option
 
-![gif](https://github.com/TotallyNotChase/glitch-this/blob/master/example/gif_usage.gif)
+![gif](https://github.com/TotallyNotChase/glitch-this/blob/master/example/gif_command.gif)
 
 Here's some points about the parameters - and what they do!
 
