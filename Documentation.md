@@ -103,7 +103,7 @@ glitcher = ImageGlitcher()
 
 Now all you have to do is call `glitch_image` and pass in the necessary parameters!
 
-##`glitch_image(self, src_img_path, glitch_amount, color_offset=False, scan_lines=False, gif=False, frames=23)`
+## Method- `glitch_image(self, src_img_path, glitch_amount, color_offset=False, scan_lines=False, gif=False, frames=23)`
 
 Returns an `Image` object if `gif` is set to `False`
 Returns a **list of `PngImageFile`** objects if `gif` is set to `True`
@@ -130,7 +130,7 @@ Returns a **list of `PngImageFile`** objects if `gif` is set to `True`
 
 For example if I wanted to get a glitched image, of glitch level 2 (with color_offset), for an image file in the same folder named `test.png`, I'd do-
 
-```
+```python
 from glitch_this import ImageGlitcher
 glitch_img = glitcher.glitch_image('test.png', 2, color_offset=True)
 ```
@@ -144,7 +144,7 @@ glitch_img.save('glitched_test.png')
 Or you can do anything at all with the returned `Image` object!
 
 How about GIFs? Let's do one of those!
-```
+```python
 from glitch_this import ImageGlitcher
 glitch_img = glitcher.glitch_image('test.png', 2, color_offset=True, gif=True)
 ```
