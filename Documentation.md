@@ -112,10 +112,10 @@ Returns a **list of `PngImageFile`** objects if `gif` is set to `True`
 * `src_img_path`: *Full/Relative path* to the **Image** you'd like to glitch
 * `glitch_amount`: An integer between 1 to 10 (including both 1 and 10), signifying *how glitched* the output image should be
 #### Optional Params
-* `color_offset`: Specify whether to use color offset effect (recommended `True`)
+* `color_offset`: Specify whether to use **color offset** effect (recommended `True`)
  
   Defaults to `False`
-* `scan_lines`: Specify whether to use scan lines effect, for an *old school CRT TV* look!
+* `scan_lines`: Specify whether to use **scan lines** effect, for an *old school CRT TV* look!
 
   Defaults to `False`
 * `gif`: Specify whether the returned object should be ready to be saved as a GIF
@@ -151,7 +151,7 @@ glitch_img = glitcher.glitch_image('test.png', 2, color_offset=True, gif=True)
 Same thing right? Well how do we save it? Like this!
 
 ```python
-DURATION = 200 # Set this to anything you like, it controls how long each frame is displayed
+DURATION = 200      # Set this to however many centiseconds each frame should be visible for
 glitch_img[0].save('glitched_test.gif',
                    format='GIF',
                    append_images=glitch_img[1:],
