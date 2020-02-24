@@ -1,8 +1,8 @@
-Welcome to the glitch-this docs! Here you will find all the information you need to get glitching!
+Welcome to the `glitch-this` commandline script docs! Here you will find all the information you need to get glitching, directly from your commandline!
 
 If you don't have the library already, get it on [pypi](https://pypi.org/project/glitch-this/)
 
-Let's start off with the commandline script, you can invoke the script using `glitch_this [image_path] [glitch_level]` from anywhere, anytime! Once you have the library installed.
+You can invoke the script using `glitch_this [image_path] [glitch_level]` from anywhere, anytime! Once you have the library installed.
 
 ## TL;DR - Basic Usage
 
