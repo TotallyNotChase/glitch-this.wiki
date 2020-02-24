@@ -53,18 +53,13 @@ So, with all the required parameters in place, this is how the command should lo
 
     Ex - `glitch_this -c test.png 2`
 
-    (OR) `glitch_this -c test.png 2`
-
   * `-s` : If included, the glitched image will have scan lines
 
     Ex - `glitch_this -s test.png 2`
 
-    (OR) `glitch_this -s test.png 2`
   * `-g` : If included, the output will be GIF
 
     Ex - `glitch_this -g test.png 2`
-
-    (OR) `glitch_this -g test.png 2`
 
   * `-f FRAMES` : Specify the number of glitched images to be used in GIF
 
@@ -72,16 +67,22 @@ So, with all the required parameters in place, this is how the command should lo
 
     Ex - `glitch_this -g -f 10 test.png 2`
 
-    (OR) `glitch_this -g -f 10 test.png 2`
-
   * `-d DURATION` : Specify the time (in centiseconds - hundredths of a second), a single frame is visible
 
     Defaults to 200
 
     Ex - `glitch_this -g -d 500 test.png 2`
 
-    (OR) `glitch_this -g -d 500 test.png 2`
-
     *tip : if you want the GIF to be slower, supply a bigger duration value*
+
+  * `-ig` : Use this when input image is a GIF. Takes an input GIF and outputs a glitched output GIF
+
+    Defaults to False
+
+    Presence `-g` and `-f FRAMES` parameters will make no difference if `-ig` is specified
+    
+    Remember, this is a time consuming process!
+
+    Ex (with duration) - `glitch_this -ig -d 500 test.gif 2`
 
 That's it! Have fun glitching!
