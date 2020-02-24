@@ -15,15 +15,16 @@ Now you can instantiate the class
 glitcher = ImageGlitcher()
 ```
 
-Now all you have to do is call `glitch_image` and pass in the necessary parameters!
+Now all you have to do is call the methods mentioned here and pass in the necessary parameters!
 
-## Method- `glitch_image(self, src_img_path, glitch_amount, color_offset=False, scan_lines=False, gif=False, frames=23)`
+## Method- `glitch_image(self, src_img, glitch_amount, color_offset=False, scan_lines=False, gif=False, frames=23)`
 
 Returns an `Image` object if `gif` is set to `False`
 Returns a **list of `PngImageFile`** objects if `gif` is set to `True`
 
 #### Required Params
-* `src_img_path`: *Full/Relative path* to the **Image** you'd like to glitch
+* `src_img`: Either *Full/Relative path* to the **Image** you'd like to glitch
+             (OR) A PIL Image object
 * `glitch_amount`: An integer between 1 to 10 (including both 1 and 10), signifying *how glitched* the output image should be
 #### Optional Params
 * `color_offset`: Specify whether to use **color offset** effect (recommended `True`)
@@ -42,14 +43,26 @@ Returns a **list of `PngImageFile`** objects if `gif` is set to `True`
 
   Defaults to 23
 
-For example if I wanted to get a glitched image, of glitch level 2 (with color_offset), for an image file in the same folder named `test.png`, I'd do-
+### Code examples!
+*All these examples have `color_offset` turned on*
+
+For example if you wanted to get a glitched image, of glitch level 2 (with color_offset), for an image file in the same folder named `test.png`, you'd do-
 
 ```python
 from glitch_this import ImageGlitcher
 glitch_img = glitcher.glitch_image('test.png', 2, color_offset=True)
 ```
 
-I can now save it using
+You could also pass in the `Image` object itself;
+
+```python
+from PIL import Image
+from glitch_this import ImageGlitcher
+img = Image.open('test.png')
+glitch_img = glitcher.glitch_image(img, 2, color_offset=True)
+```
+
+You can now save it using
 
 ```python
 glitch_img.save('glitched_test.png')
@@ -62,6 +75,16 @@ How about GIFs? Let's do one of those!
 from glitch_this import ImageGlitcher
 glitch_img = glitcher.glitch_image('test.png', 2, color_offset=True, gif=True)
 ```
+
+Again, you could also pass in the `Image` object itself;
+
+```python
+from PIL import Image
+from glitch_this import ImageGlitcher
+img = Image.open('test.png')
+glitch_img = glitcher.glitch_image(img, 2, color_offset=True, gif=True)
+```
+
 Same thing right? Well how do we save it? Like this!
 
 ```python
@@ -73,5 +96,54 @@ glitch_img[0].save('glitched_test.gif',
                    duration=duration,
                    loop=0)
 ```
+
+## Method- `glitch_gif(self, src_gif, glitch_amount, color_offset=False, scan_lines=False)`
+
+Returns a **list of `PngImageFile`** objects
+
+#### Required Params
+* `src_img`: Either *Full/Relative path* to the **GIF Image** you'd like to glitch
+             (OR) A PIL Image object (must be GIF)
+* `glitch_amount`: An integer between 1 to 10 (including both 1 and 10), signifying *how glitched* the output image should be
+#### Optional Params
+* `color_offset`: Specify whether to use **color offset** effect (recommended `True`)
+ 
+  Defaults to `False`
+* `scan_lines`: Specify whether to use **scan lines** effect, for an *old school CRT TV* look!
+
+  Defaults to `False`
+
+### Code examples!
+*All these examples have `color_offset` turned on*
+
+For example if you wanted to get a glitched gif, of glitch level 2 (with color_offset), for a GIF file in the same folder named `test.gif`, you'd do-
+
+```python
+from glitch_this import ImageGlitcher
+glitch_img = glitcher.glitch_gif('test.gif', 2, color_offset=True)
+```
+
+You could also pass in the `Image` object itself;
+
+```python
+from PIL import Image
+from glitch_this import ImageGlitcher
+img = Image.open('test.gif')
+glitch_img = glitcher.glitch_gif(img, 2, color_offset=True)
+```
+
+You can now save it using
+
+```python
+DURATION = 200      # Set this to however many centiseconds each frame should be visible for
+glitch_img[0].save('glitched_test.gif',
+                   format='GIF',
+                   append_images=glitch_img[1:],
+                   save_all=True,
+                   duration=duration,
+                   loop=0)
+```
+
+Or you can do anything at all with the returned `Image` object!
 
 That's it! Get glitchin'!
