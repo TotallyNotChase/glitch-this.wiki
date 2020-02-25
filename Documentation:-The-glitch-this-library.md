@@ -19,6 +19,7 @@ Now all you have to do is call the methods mentioned here and pass in the necess
 ## Method- `glitch_image(self, src_img, glitch_amount, color_offset=False, scan_lines=False, gif=False, frames=23)`
 
 Returns an `Image` object if `gif` is set to `False`
+
 Returns a **list of `PngImageFile`** objects if `gif` is set to `True`
 
 #### Required Params
