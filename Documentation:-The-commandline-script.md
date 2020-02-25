@@ -23,6 +23,7 @@ Here's some points about the parameters - and what they do!
   Ex - glitch_this -h`
 
   (OR) `glitch_this -h`
+  
 #### Required Parameters
   * `IMAGE_PATH` : The script needs to know, what file you want to glitchify right?
 
@@ -47,7 +48,24 @@ Here's some points about the parameters - and what they do!
     (OR) `glitch_this 2`
 
 So, with all the required parameters in place, this is how the command should look like - `python ./glitch_this.py test.png 2`
-#### Optional Parameters
+
+#### Optional Parameters - File Path Management
+
+  * `-o` : Specify full/relative path to write the output file into
+
+    Defaults to `current_dir/glitched_(src_img_filename)`
+
+    Ex - `glitch_this -o /home/not_glitched.png test.png 2`
+
+    The above command, will take `test.png` as input from current working directory, glitch it and save it in `/home` with the name `not_glitched.png`
+
+  * `-f` : Force overwriting existing file. If the output file happens to have the same name as another file in that path, the program will abort without overwriting, unless `-f` is included
+
+    Defaults to False
+
+    Ex - `glitch_this -f test.png 2`
+
+#### Optional Parameters - Image Manipulation
 
   * `-c` : If included, the glitched image will have a color offset, **more realistic** glitching!
 
@@ -61,19 +79,25 @@ So, with all the required parameters in place, this is how the command should lo
 
     Ex - `glitch_this -g test.png 2`
 
-  * `-f FRAMES` : Specify the number of glitched images to be used in GIF
+  * `-fr Frames` : Specify the number of glitched images to be used in GIF
 
     Defaults to 23
 
-    Ex - `glitch_this -g -f 10 test.png 2`
+    Ex - `glitch_this -g -fr 10 test.png 2`
 
-  * `-d DURATION` : Specify the time (in centiseconds - hundredths of a second), a single frame is visible
+  * `-d Duration` : Specify the time (in centiseconds - hundredths of a second), a single frame is visible
 
     Defaults to 200
 
     Ex - `glitch_this -g -d 500 test.png 2`
 
     *tip : if you want the GIF to be slower, supply a bigger duration value*
+
+  * `-l Loop_Count` : Specify how many times the output GIF should loop
+
+    Defaults to 0, i.e infinite loop
+
+    Ex - `glitch_this -g -l 10 test.png 2`
 
   * `-ig` : Use this when input image is a GIF. Takes an input GIF and outputs a glitched output GIF
 
