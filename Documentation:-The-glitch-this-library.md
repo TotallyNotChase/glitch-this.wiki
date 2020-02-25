@@ -8,7 +8,6 @@ First you need to import the required class - `ImageGlitcher`
 ```python
 from glitch_this import ImageGlitcher
 ```
-
 Now you can instantiate the class
 
 ```python
@@ -89,17 +88,23 @@ Same thing right? Well how do we save it? Like this!
 
 ```python
 DURATION = 200      # Set this to however many centiseconds each frame should be visible for
+LOOP = 0            # Set this to how many times the gif should loop
+                    # LOOP = 0 means infinite loop
 glitch_img[0].save('glitched_test.gif',
                    format='GIF',
                    append_images=glitch_img[1:],
                    save_all=True,
-                   duration=duration,
-                   loop=0)
+                   duration=DURATION,
+                   loop=LOOP)
 ```
 
 ## Method- `glitch_gif(self, src_gif, glitch_amount, color_offset=False, scan_lines=False)`
 
-Returns a **list of `PngImageFile`** objects
+Returns the following:
+* List of PngImage objects,
+* Average duration (in centiseconds)
+  of each frame in the original GIF,
+* Number of frames in the original GIF
 
 #### Required Params
 * `src_img`: Either *Full/Relative path* to the **GIF Image** you'd like to glitch
@@ -120,7 +125,7 @@ For example if you wanted to get a glitched gif, of glitch level 2 (with color_o
 
 ```python
 from glitch_this import ImageGlitcher
-glitch_img = glitcher.glitch_gif('test.gif', 2, color_offset=True)
+glitch_img, src_gif_duration, src_gif_frames = glitcher.glitch_gif('test.gif', 2, color_offset=True)
 ```
 
 You could also pass in the `Image` object itself;
@@ -129,19 +134,25 @@ You could also pass in the `Image` object itself;
 from PIL import Image
 from glitch_this import ImageGlitcher
 img = Image.open('test.gif')
-glitch_img = glitcher.glitch_gif(img, 2, color_offset=True)
+glitch_img, src_gif_duration, src_gif_frames = glitcher.glitch_gif(img, 2, color_offset=True)
 ```
 
 You can now save it using
 
 ```python
 DURATION = 200      # Set this to however many centiseconds each frame should be visible for
+LOOP = 0            # Set this to how many times the gif should loop
+                    # LOOP = 0 means infinite loop
+
+# You could also use the `src_gif_duration` returned by `glitch_gif` 
+# To keep the GIF exactly the same durationwise
+
 glitch_img[0].save('glitched_test.gif',
                    format='GIF',
                    append_images=glitch_img[1:],
                    save_all=True,
-                   duration=duration,
-                   loop=0)
+                   duration=DURATION,
+                   loop=LOOP)
 ```
 
 Or you can do anything at all with the returned `Image` object!
