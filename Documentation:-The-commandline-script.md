@@ -85,6 +85,36 @@ So, with all the required parameters in place, this is how the command should lo
 
     Ex - `glitch_this -g -fr 10 test.png 2`
 
+  * `-st Step` : Glitch every step'th frame instead of all frames
+
+    Defaults to 1, i.e glitch every frame
+
+    If included this will glitch every step'th frame, keeping the other frames untouched. There will still be exactly the number of frames specified, either by `-fr Frames` or the default 23
+
+    Ex - `glitch_this -g -st 2 test.png 2`   
+
+  * `-i Increment` : Increment/Decrement the `glitch_amount` by given value after every frame glitched
+
+    Defaults to 0, i.e `glitch_amount` will stay the same after every frame glitched
+
+    You can use a negative value to decrement it instead!
+
+    Ex - `glitch_this -i 1 test.png 2`
+
+    The above command will start `glitch_amount` at 2 and increment it by 1 every frame glitched
+
+    Ex - `glitch_this -i -1 test.png 9`
+
+    The above command will start `glitch_amount` at 9 and decrement it by 1 every frame glitched
+
+  * `-cy` : Use this if `glitch_amount` should be looped back to 1 or 10, if it overflows or underflows
+
+    Defaults to False, i.e `glitch_amount` will stay at 1 or 10, instead of getting looped back
+
+    `glitch_amount` will get incremented/decremented if `-i Increment` is included, when it gets **decremented** to `1`, it'll be *underflowed* to `10` if `-cy` is included. Likewise, when it gets **incremented** to `10`, it'll be *overflowed* to `1`
+
+    Ex - `glitch_this -i -1 -cy test.png 9`
+
   * `-d Duration` : Specify the time (in centiseconds - hundredths of a second), a single frame is visible
 
     Defaults to 200
@@ -92,6 +122,16 @@ So, with all the required parameters in place, this is how the command should lo
     Ex - `glitch_this -g -d 500 test.png 2`
 
     *tip : if you want the GIF to be slower, supply a bigger duration value*
+
+  * `-rd Relative_Duration` : Use a duration relative to the original GIF's duration
+
+    This is only used for glitching input GIFs using `-ig`
+
+    This overrides `-d Duration`    
+
+    Ex- `glitch_this -ig -rd 2 test.gif 2`
+
+    The resulting glitched GIF from the above command will have a duration (per frame) double the duration of original GIF's duration (per frame)
 
   * `-l Loop_Count` : Specify how many times the output GIF should loop
 
