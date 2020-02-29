@@ -16,7 +16,7 @@ glitcher = ImageGlitcher()
 
 Now all you have to do is call the methods mentioned here and pass in the necessary parameters!
 
-## Method- `glitch_image(self, src_img, glitch_amount, color_offset=False, scan_lines=False, gif=False, frames=23)`
+## Method- `glitch_image(self, src_img, glitch_amount, glitch_change=0, cycle=False, color_offset=False, scan_lines=False, gif=False, frames=23, step=1)`
 
 Returns an `Image` object if `gif` is set to `False`
 
@@ -39,9 +39,28 @@ Returns a **list of `PngImageFile`** objects if `gif` is set to `True`
      
   Defaults to `False`
 
+* `glitch_change`: Increment/Decrement the `glitch_amount` by given value after every frame glitched
+
+  Defaults to 0, i.e `glitch_amount` will stay the same after every frame glitched
+
+  You can use a negative value to decrement it instead!
+
+* `cycle`: Specify `True` if `glitch_amount` should be looped back to 1 or 10, if it overflows or underflows
+
+  Defaults to `False`, i.e `glitch_amount` will stay at 1 or 10, instead of getting looped back
+
+  glitch_amount will get incremented/decremented if `glitch_change` is included, when it gets decremented to 1, it'll be 
+underflowed to 10 `cycle` is `True`. Likewise, when it gets incremented to 10, it'll be overflowed to 1
+
 * `frames`: Specify how many glitched images to store in the **list of `PngImageFile`**
 
   Defaults to 23
+
+* `step`: Glitch every `step`th frame instead of all frames
+
+  Defaults to 1, i.e glitch every frame
+
+  If included this will glitch every `step`th frame, keeping the other frames untouched. There will still be exactly the number of frames specified by `frames` parameter
 
 ### Code examples!
 *All these examples have `color_offset` turned on*
@@ -99,7 +118,7 @@ glitch_img[0].save('glitched_test.gif',
                    loop=LOOP)
 ```
 
-## Method- `glitch_gif(self, src_gif, glitch_amount, color_offset=False, scan_lines=False)`
+## Method- `glitch_gif(self, src_gif, glitch_amount, glitch_change=0, cycle=False, color_offset=False, scan_lines=False, step=1)`
 
 Returns the following:
 * List of PngImage objects,
@@ -118,6 +137,25 @@ Returns the following:
 * `scan_lines`: Specify whether to use **scan lines** effect, for an *old school CRT TV* look!
 
   Defaults to `False`
+
+* `glitch_change`: Increment/Decrement the `glitch_amount` by given value after every frame glitched
+
+  Defaults to 0, i.e `glitch_amount` will stay the same after every frame glitched
+
+  You can use a negative value to decrement it instead!
+
+* `cycle`: Specify `True` if `glitch_amount` should be looped back to 1 or 10, if it overflows or underflows
+
+  Defaults to `False`, i.e `glitch_amount` will stay at 1 or 10, instead of getting looped back
+
+  glitch_amount will get incremented/decremented if `glitch_change` is included, when it gets decremented to 1, it'll be 
+underflowed to 10 `cycle` is `True`. Likewise, when it gets incremented to 10, it'll be overflowed to 1
+
+* `step`: Glitch every `step`th frame instead of all frames
+
+  Defaults to 1, i.e glitch every frame
+
+  If included this will glitch every `step`th frame, keeping the other frames untouched. There will still be exactly the number of frames specified by `frames` parameter
 
 ### Code examples!
 *All these examples have `color_offset` turned on*
