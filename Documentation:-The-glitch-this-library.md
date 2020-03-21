@@ -25,7 +25,9 @@ Returns a **list of `PngImageFile`** objects if `gif` is set to `True`
 #### Required Params
 * `src_img`: Either *Full/Relative path* to the **Image** you'd like to glitch
              (OR) A PIL Image object
-* `glitch_amount`: An integer between 1 to 10 (including both 1 and 10), signifying *how glitched* the output image should be
+* `glitch_amount`: A number between 1.0 to 10.0 (including both endpoints), signifying *how glitched* the output image should be
+
+You can supply a float value as glitch_amount as well! Just remember, floats with a max of 1-2 decimal places will make a difference. There probably won't be any difference between `1.592` glitch_amount and `1.610` glitch_amount but there will be between `1.5` and `1.6`.
 #### Optional Params
 * `color_offset`: Specify whether to use **color offset** effect (recommended `True`)
  
