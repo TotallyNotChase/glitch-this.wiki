@@ -37,9 +37,11 @@ Here's some points about the parameters - and what they do!
 
     (OR) `glitch_this test.png`
 
-  * `GLITCH_LEVEL` : An integer between 1 to 10 (including both 1 and 10), signifying *how glitched* the output image should be.
+  * `GLITCH_LEVEL` : A number between 1.0 to 10.0 (including both endpoints), signifying *how glitched* the output image should be.
 
-    1 stands for "you call this glitched?", 10 stands for "good luck understanding this one"
+    1.0 stands for "you call this glitched?", 10.0 stands for "good luck understanding this one"
+
+    You're absolutely free to use floats, but remember, internally they will be converted to int when needed. So floats with *maximum of 1-2 decimal places* will make a difference in the output. There likely **will not be** any difference between `1.591` and `1.610`, but there **will be** between `1.5` and `1.6` 
 
     *my personal favorite is 2 if anyone cares :P*
 
@@ -47,7 +49,7 @@ Here's some points about the parameters - and what they do!
 
     (OR) `glitch_this 2`
 
-So, with all the required parameters in place, this is how the command should look like - `python ./glitch_this.py test.png 2`
+So, with all the required parameters in place, this is how the command should look like - `glitch_this test.png 2`
 
 #### Optional Parameters - File Path Management
 
