@@ -16,7 +16,7 @@ glitcher = ImageGlitcher()
 
 Now all you have to do is call the methods mentioned here and pass in the necessary parameters!
 
-## Method- `glitch_image(self, src_img, glitch_amount, glitch_change=0, cycle=False, color_offset=False, scan_lines=False, gif=False, frames=23, step=1)`
+## Method- `glitch_image(self, src_img, glitch_amount, glitch_change=0.0, cycle=False, color_offset=False, scan_lines=False, gif=False, frames=23, step=1)`
 
 Returns an `Image` object if `gif` is set to `False`
 
@@ -25,7 +25,7 @@ Returns a **list of `PngImageFile`** objects if `gif` is set to `True`
 #### Required Params
 * `src_img`: Either *Full/Relative path* to the **Image** you'd like to glitch
              (OR) A PIL Image object
-* `glitch_amount`: A number between 1.0 to 10.0 (including both endpoints), signifying *how glitched* the output image should be
+* `glitch_amount`: A number between 0.1 to 10.0 (including both endpoints), signifying *how glitched* the output image should be
 
 You can supply a float value as glitch_amount as well! Just remember, floats with a max of 1-2 decimal places will make a difference. There probably won't be any difference between `1.592` glitch_amount and `1.610` glitch_amount but there will be between `1.5` and `1.6`.
 #### Optional Params
@@ -43,7 +43,9 @@ You can supply a float value as glitch_amount as well! Just remember, floats wit
 
 * `glitch_change`: Increment/Decrement the `glitch_amount` by given value after every frame glitched
 
-  Defaults to 0, i.e `glitch_amount` will stay the same after every frame glitched
+  Should be in range [+-0.0, +-10.0] (inclusive)
+
+  Defaults to 0.0, i.e `glitch_amount` will stay the same after every frame glitched
 
   You can use a negative value to decrement it instead!
 
@@ -120,7 +122,7 @@ glitch_img[0].save('glitched_test.gif',
                    loop=LOOP)
 ```
 
-## Method- `glitch_gif(self, src_gif, glitch_amount, glitch_change=0, cycle=False, color_offset=False, scan_lines=False, step=1)`
+## Method- `glitch_gif(self, src_gif, glitch_amount, glitch_change=0.0, cycle=False, color_offset=False, scan_lines=False, step=1)`
 
 Returns the following:
 * List of PngImage objects,
@@ -131,7 +133,9 @@ Returns the following:
 #### Required Params
 * `src_img`: Either *Full/Relative path* to the **GIF Image** you'd like to glitch
              (OR) A PIL Image object (must be GIF)
-* `glitch_amount`: An integer between 1 to 10 (including both 1 and 10), signifying *how glitched* the output image should be
+* `glitch_amount`: An integer between 0.1 to 10.0 (including both endpoints), signifying *how glitched* the output image should be
+
+You can supply a float value as glitch_amount as well! Just remember, floats with a max of 1-2 decimal places will make a difference. There probably won't be any difference between `1.592` glitch_amount and `1.610` glitch_amount but there will be between `1.5` and `1.6`.
 #### Optional Params
 * `color_offset`: Specify whether to use **color offset** effect (recommended `True`)
  
@@ -142,7 +146,9 @@ Returns the following:
 
 * `glitch_change`: Increment/Decrement the `glitch_amount` by given value after every frame glitched
 
-  Defaults to 0, i.e `glitch_amount` will stay the same after every frame glitched
+  Should be in range [+-0.0, +-10.0] (inclusive)
+
+  Defaults to 0.0, i.e `glitch_amount` will stay the same after every frame glitched
 
   You can use a negative value to decrement it instead!
 
