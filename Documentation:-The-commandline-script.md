@@ -29,7 +29,7 @@ Here's some points about the parameters - and what they do!
 
     That's *exactly* what this is for, you supply the full/relative path to the image you want to glitchify.
 
-    Remember, the path **must** *exist as an image file*. `PNG`, `JPEG` are certainly preferred.
+    Remember, the path **must** *exist as an image file*. `PNG`, `JPEG`, `GIF` are certainly preferred.
 
     This is also where the output will be stored.
 
@@ -37,9 +37,9 @@ Here's some points about the parameters - and what they do!
 
     (OR) `glitch_this test.png`
 
-  * `GLITCH_LEVEL` : A number between 1.0 to 10.0 (including both endpoints), signifying *how glitched* the output image should be.
+  * `GLITCH_LEVEL` : A number between 0.1 to 10.0 (including both endpoints), signifying *how glitched* the output image should be.
 
-    1.0 stands for "you call this glitched?", 10.0 stands for "good luck understanding this one"
+    0.1 stands for "you call this glitched?", 10.0 stands for "good luck understanding this one"
 
     You're absolutely free to use floats, but remember, internally they will be converted to int when needed. So floats with *maximum of 1-2 decimal places* will make a difference in the output. There likely **will not be** any difference between `1.591` and `1.610`, but there **will be** between `1.5` and `1.6` 
 
@@ -97,9 +97,11 @@ So, with all the required parameters in place, this is how the command should lo
 
   * `-i Increment` : Increment/Decrement the `glitch_amount` by given value after every frame glitched
 
-    Defaults to 0, i.e `glitch_amount` will stay the same after every frame glitched
+    Defaults to 0.0, i.e `glitch_amount` will stay the same after every frame glitched
 
-    You can use a negative value to decrement it instead!
+    You can use a **negative value to decrement** it instead!
+
+    The input should be a number (integer or floating point) between 0.0 and 10.0 (inclusive) or -0.0 and -10.0 (inclusive)
 
     Ex - `glitch_this -i 1 test.png 2`
 
@@ -109,11 +111,11 @@ So, with all the required parameters in place, this is how the command should lo
 
     The above command will start `glitch_amount` at 9 and decrement it by 1 every frame glitched
 
-  * `-cy` : Use this if `glitch_amount` should be looped back to 1 or 10, if it overflows or underflows
+  * `-cy` : Use this if `glitch_amount` should be looped back to 0.1 or 10.0, if it overflows or underflows
 
-    Defaults to False, i.e `glitch_amount` will stay at 1 or 10, instead of getting looped back
+    Defaults to False, i.e `glitch_amount` will stay at 0.1 or 10.0, instead of getting looped back
 
-    `glitch_amount` will get incremented/decremented if `-i Increment` is included, when it gets **decremented** to `1`, it'll be *underflowed* to `10` if `-cy` is included. Likewise, when it gets **incremented** to `10`, it'll be *overflowed* to `1`
+    `glitch_amount` will get incremented/decremented if `-i Increment` is included, when it gets **decremented** to or beyond `0.0`, it'll be *underflowed* to or beyond `10.0` if `-cy` is included. Likewise, when it gets **incremented** to or beyond`10.0`, it'll be *overflowed* to or beyond `0.1`
 
     Ex - `glitch_this -i -1 -cy test.png 9`
 
@@ -129,7 +131,7 @@ So, with all the required parameters in place, this is how the command should lo
 
     This is only used for glitching input GIFs using `-ig`
 
-    This overrides `-d Duration`    
+    This overrides `-d Duration`
 
     Ex- `glitch_this -ig -rd 2 test.gif 2`
 
