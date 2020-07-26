@@ -80,6 +80,14 @@ So, with all the required parameters in place, this is how the command should lo
   * `-g` : If included, the output will be GIF
 
     Ex - `glitch_this -g test.png 2`
+  
+  * `-sd Seed` : Use a custom seed for the RNG used
+ 
+                 This ensures you generate predictable glitches
+                 
+                 Defaults to `None`
+
+    Ex- `glitch_this -sd 42 test.png 2`
 
   * `-fr Frames` : Specify the number of glitched images to be used in GIF
 
