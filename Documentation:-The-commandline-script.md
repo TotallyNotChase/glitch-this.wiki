@@ -83,9 +83,9 @@ So, with all the required parameters in place, this is how the command should lo
   
   * `-sd Seed` : Use a custom seed for the RNG used
  
-                 This ensures you generate predictable glitches
+    This ensures you generate predictable glitches
                  
-                 Defaults to `None`
+    Defaults to `None`
 
     Ex- `glitch_this -sd 42 test.png 2`
 
