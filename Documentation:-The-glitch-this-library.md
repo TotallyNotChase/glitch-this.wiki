@@ -40,6 +40,13 @@ You can supply a float value as glitch_amount as well! Just remember, floats wit
   If `True`, the function will return a **list of `PngImageFile`** objects, ready to be made into a GIF!
      
   Defaults to `False`
+* `seed`: Use a custom seed for the RNG used
+ 
+  This ensures you generate predictable glitches
+                 
+  Defaults to `None`
+
+  **Note**: If used with `gif=True`, this will generate exactly the same image for all frames.
 
 * `glitch_change`: Increment/Decrement the `glitch_amount` by given value after every frame glitched
 
@@ -151,6 +158,12 @@ You can supply a float value as glitch_amount as well! Just remember, floats wit
   Defaults to 0.0, i.e `glitch_amount` will stay the same after every frame glitched
 
   You can use a negative value to decrement it instead!
+
+* `seed`: Use a custom seed for the RNG used
+ 
+  This ensures you generate predictable glitches
+                 
+  Defaults to `None`
 
 * `cycle`: Specify `True` if `glitch_amount` should be looped back to 1 or 10, if it overflows or underflows
 
